@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source not inline("collapse");
+
 @theme {
   --color-primary-100: #9A8352;
   --color-primary-80: #9A8352CC;
