@@ -22,8 +22,9 @@ a, label {
 a:hover, a:focus{
 	color: #795548;}
 		
-*{
-	font-family: "Cormorant Garamond", 'Noto Sans TC', sans-serif;;
+* {
+	font-family: 'Noto Sans TC', sans-serif;
+  /* "Cormorant Garamond" */
 }
 ul {
   padding-left: 0; }
