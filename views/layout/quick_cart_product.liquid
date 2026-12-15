@@ -1,36 +1,72 @@
+{% comment %}
+  1. 無法取得 product.summary
+{% endcomment %}
 <a href="{{ product.url }}" {{ product.ga_click_tag }} class="quick-cart-item">
+  
+  <!-- 商品圖 -->
   <div class="boxify-image-wrapper">
-    <div class="boxify-image center-contain {% if product.sold_out and shop.sold_out_enabled %}out-of-stock{% endif %}" style="background-image:url({{ product.image.src }})" >
+
+    <!-- 商品促銷標籤，因拿不到在後台設定的資料，故隱藏 -->
+    {% comment %}
+      <div class="product-customized-labels primary-bg-color-tag">
+        <span class="product-customized-labels-content">{{ product.__?__ }}</span>
+      </div>
+    {% endcomment %}
+
+    <div 
+      style="background-image:url({{ product.image.src }})"
+      class="boxify-image center-contain {% if product.sold_out and shop.sold_out_enabled %}out-of-stock{% endif %}">
+
+      <!-- 如果 商品非完售 或 商店沒有啟用完售功能 時，顯示按鈕 -->
       {% unless product.sold_out and shop.sold_out_enabled %}
-        <div class="btn-add-to-cart hidden-xs hidden-sm">{{'shopline_translations.product.quick_cart.add_to_cart' | translate}}</div>
+        <!-- 加到購物車按鈕（桌面版） -->
+        <div class="btn-add-to-cart hidden-xs hidden-sm">{{ 'shopline_translations.product.quick_cart.add_to_cart' | translate }}</div>
       {% endunless %}
     </div>
+    
+    <!-- 已售完標籤 -->
     {% if product.sold_out and shop.sold_out_enabled %}
       <div class="sold-out-item-content">
-        <div class="sold-out-item">{{'shopline_translations.product.sold_out' | translate}}</div>
+        <div class="sold-out-item">{{ 'shopline_translations.product.sold_out' | translate }}</div>
       </div>
     {% endif %}
   </div>
+
   <div class="info-box">
     <div class="info-box-inner-wrapper">
-      <div class="title text-primary-color">{{ product.title }}</div>
-      <div class="quick-cart-price">
+      <!-- 商品名 -->
+      <div class="text-body-serif-semibold text-neutral-100">{{ product.title }}</div>
+      
+      <!-- 標價 -->
+      <div class="text-body-serif-semibold text-neutral-100">
         {% if product.hide_price == false %}
           {% if product.price_varies %}
-            <div class="global-primary dark-primary price">
-              {{ product.price_min }}
-            </div>
+            <div class="text-nowrap overflow-hidden text-ellipsis">{{ product.price_min }}</div>
           {% else %}
-            <div class="global-primary dark-primary price {% if product.on_sale %}price-crossed{% endif %}">{{ product.price }}</div>
+            <div class="text-nowrap overflow-hidden text-ellipsis {% if product.on_sale %}opacity-60 line-through{% endif %}">{{ product.price }}</div>
             {% if product.on_sale %}
-              <div class="price-sale price">{{ product.sale_price }}</div>
+              <div class="text-nowrap overflow-hidden text-ellipsis">{{ product.sale_price }}</div>
             {% endif %}
           {% endif %}
         {% endif %}
       </div>
-      <span class="btn-add-to-cart mobile-cart visible-xs visible-sm {% if product.sold_out and shop.sold_out_enabled %}sold-out-item{% endif %}"><i class="fa fa-shopping-cart"></i></span>
+
+      <!-- 加到購物車按鈕（手機版） -->
+      {% comment %}
+        1. 已註解桌面版的 add-to-cart 按鈕，統一使用手機版的
+        2. 樣式 btn-add-to-cart 不可移除，按鈕會失效，只能覆蓋樣式
+        <span class="btn-add-to-cart mobile-cart {% if product.sold_out and shop.sold_out_enabled %}sold-out-item{% endif %}">
+          <i class="fa fa-shopping-cart"></i>
+        </span>
+      {% endcomment %}
+
+      <span class="btn-add-to-cart mobile-cart visible-xs visible-sm {% if product.sold_out and shop.sold_out_enabled %}sold-out-item{% endif %}">
+        <i class="fa fa-shopping-cart"></i>
+      </span>
+      
+      <!-- 用不到，當前 theme 是 ultra_chic -->
       {% if theme.key == "swanky" and theme.settings.hover_style == "swanky.box" %}
-      <div class="btn-add-to-cart hidden-xs hidden-sm"> {{ 'shopline_translations.product.quick_cart.add_to_cart' | translate }} </div>
+        <div class="btn-add-to-cart hidden-xs hidden-sm">{{ 'shopline_translations.product.quick_cart.add_to_cart' | translate }}</div>
       {% endif %}
     </div>
   </div>

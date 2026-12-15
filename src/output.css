@@ -804,6 +804,9 @@
   .break-all {
     word-break: break-all;
   }
+  .text-ellipsis {
+    text-overflow: ellipsis;
+  }
   .whitespace-break-spaces {
     white-space: break-spaces;
   }
@@ -828,6 +831,9 @@
   .text-text-secondary {
     color: var(--color-text-secondary);
   }
+  .line-through {
+    text-decoration-line: line-through;
+  }
   .placeholder-primary-100 {
     &::placeholder {
       color: var(--color-primary-100);
@@ -835,6 +841,9 @@
   }
   .opacity-0 {
     opacity: 0%;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .shadow-none\! {
     --tw-shadow: 0 0 #0000 !important;
